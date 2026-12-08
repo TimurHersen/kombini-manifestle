@@ -3,7 +3,7 @@
 #intro {
   --tint: #ff2e93;
   --pulse: 0;
-  position: fixed; inset: 0; z-index: 200; overflow: hidden;
+  position: fixed; inset: 0; z-index: 200; overflow: hidden; margin: 0; /* the app's .title class also lands here */
   background: #060308; color: #fff; font-family: var(--body);
   -webkit-user-select: none; user-select: none;
 }
@@ -131,7 +131,7 @@ body.intro-on { overflow: hidden; }
 .in-detail::before { content: "◉ "; color: var(--tint); }
 .in-detail.on { animation: lower 0.3s ease-out forwards; }
 
-/* ---------- BIG FIVE ---------- */
+/* ---------- the title: Kombini Manifestle ---------- */
 .in-title { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; pointer-events: none; opacity: 0; }
 #intro.title .in-title { opacity: 1; pointer-events: auto; }
 #intro.title .in-cam { opacity: 0.5; filter: grayscale(0.6) contrast(1.2) brightness(0.6); transition: opacity 0.4s, filter 0.4s; }
@@ -139,24 +139,24 @@ body.intro-on { overflow: hidden; }
 #intro.title .in-bg { opacity: 1; background: radial-gradient(60% 50% at 50% 50%, color-mix(in srgb, #ff2e93 45%, #12081a) 0%, #060308 80%); }
 .in-title .presents { font: 600 11px/1 var(--display); letter-spacing: 0.5em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); margin: 0 0 18px; opacity: 0; }
 #intro.title .presents { animation: fadein 0.6s 0.2s forwards; }
-.in-title .big { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; max-width: 1200px;
-  font: 900 clamp(84px, 30vw, 230px)/0.84 var(--display); letter-spacing: -0.05em;
+.in-title .big { margin: 0; display: flex; flex-direction: column; align-items: center; max-width: 100%;
   filter: drop-shadow(-3px 0 0 rgba(255, 40, 120, 0.85)) drop-shadow(3px 0 0 rgba(0, 220, 255, 0.75)) drop-shadow(0 0 30px rgba(255, 46, 147, 0.55)); }
-.in-title .big i { flex-basis: 100%; height: 0; }
-@media (min-aspect-ratio: 1/1) { .in-title .big { font-size: clamp(84px, 17vw, 230px); } .in-title .big i { flex-basis: 0.3em; } }
-.in-title .big span {
+/* "Kombini" in pink script sits over the chrome block letters of "MANİFESTLE", like a campaign signature. */
+.in-title .big .k { font: 400 clamp(64px, 21vw, 170px)/0.8 var(--script); color: #ff7ac0; margin: 0 0 -0.14em -0.6em; transform: rotate(-7deg); opacity: 0; z-index: 1;
+  text-shadow: 0 0 18px rgba(255, 46, 147, 0.8), 0 0 2px #fff; }
+#intro.title .big .k { animation: sign 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) 0.05s forwards; }
+@keyframes sign { from { opacity: 0; clip-path: inset(0 100% 0 0); transform: rotate(-7deg) translateX(-12px); } to { opacity: 1; clip-path: inset(0 -10% 0 0); transform: rotate(-7deg); } }
+.in-title .big b { display: block; white-space: nowrap; font: 900 clamp(36px, 10.9vw, 150px)/0.9 var(--display); letter-spacing: -0.045em; }
+.in-title .big b span {
   display: inline-block; background: linear-gradient(180deg, #fff 0%, #e3e5ef 40%, #8c90a3 52%, #fff 64%, #b9bdcc 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 0;
+  padding-top: 0.22em; margin-top: -0.22em; /* room for the dot of İ inside the painted area */
 }
-#intro.title .big span { animation: slam 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; }
-.big span:nth-child(1) { animation-delay: 0s !important; } .big span:nth-child(2) { animation-delay: 0.05s !important; }
-.big span:nth-child(3) { animation-delay: 0.1s !important; } .big span:nth-child(5) { animation-delay: 0.16s !important; }
-.big span:nth-child(6) { animation-delay: 0.21s !important; } .big span:nth-child(7) { animation-delay: 0.26s !important; }
-.big span:nth-child(8) { animation-delay: 0.31s !important; }
+#intro.title .big b span { animation: slam 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; animation-delay: calc(0.18s + var(--d) * 0.045s); }
 @keyframes slam { 0% { opacity: 0; transform: scale(2.8) translateY(-10%); filter: blur(14px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; transform: none; } }
 #intro.title.rehit .big, #intro.title .big { animation: jitter 3.2s steps(1) 0.6s infinite; }
 @keyframes jitter { 0%, 100% { transform: none; } 92% { transform: translate(3px, -1px) skewX(-4deg); } 94% { transform: translate(-4px, 1px); } 96% { transform: none; } }
-#intro.rehit .big span { animation: rehit 0.4s ease-out !important; opacity: 1; }
+#intro.rehit .big b span { animation: rehit 0.4s ease-out !important; opacity: 1; }
 @keyframes rehit { 0% { transform: scale(1.12); filter: brightness(2); } 100% { transform: none; } }
 
 .ring { position: absolute; left: 50%; top: 45%; width: 30vmin; height: 30vmin; margin: -15vmin 0 0 -15vmin; border-radius: 50%; border: 3px solid #fff; opacity: 0; pointer-events: none; }
@@ -218,4 +218,4 @@ body.intro-on { overflow: hidden; }
 @keyframes reveal { from { transform: scale(1.06); filter: blur(10px) saturate(1.6); } to { transform: none; filter: none; } }
 
 #intro.still * { animation: none !important; }
-#intro.still .big span, #intro.still .tagline span, #intro.still .tr, #intro.still .presents { opacity: 1; }
+#intro.still .big b span, #intro.still .big .k, #intro.still .tagline span, #intro.still .tr, #intro.still .presents { opacity: 1; }

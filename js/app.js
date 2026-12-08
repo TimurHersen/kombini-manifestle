@@ -44,7 +44,7 @@ function photocard(l, n, cls = "") {
   return `<div class="pc ${cls}" data-look="${l.id}">
     <div class="pc-holo"></div>
     <div class="pc-stage">${dollSVG(l.items, S.items)}</div>
-    <div class="pc-top"><span>CLOTHING APP</span><span>No.${String(n).padStart(2, "0")}</span></div>
+    <div class="pc-top"><span>KOMBİNİ MANİFESTLE</span><span>No.${String(n).padStart(2, "0")}</span></div>
     <div class="pc-meta"><span class="pc-name">${esc(l.name)}</span><span class="pc-bar"></span></div>
   </div>`;
 }

@@ -1,6 +1,6 @@
 // The opening show. About ten seconds of fashion-show intro cut to "Aşk Sakızı": the last bar of the
 // song's breakdown in the dark, the final chorus dropping on the first outfit, five looks and four
-// close-ups on its beats, a walk to the camera, a pose, then the BIG FIVE title on the next downbeat.
+// close-ups on its beats, a walk to the camera, a pose, then the Kombini Manifestle title on the next downbeat.
 // It shows once per browser session; the Today screen can replay it.
 import { SEED_ITEMS } from "./items.js";
 import { dollSVG } from "./doll.js";
@@ -46,7 +46,7 @@ export function playIntro({ name = "", onEnter, autostart = false }) {
     <div class="in-title">
       <div class="ring"></div><div class="ring r2"></div>
       <p class="presents">${name ? star : "İSTANBUL"} sunar</p>
-      <h1 class="big" aria-label="BIG FIVE"><span>B</span><span>I</span><span>G</span><i></i><span>F</span><span>I</span><span>V</span><span>E</span></h1>
+      <h1 class="big" aria-label="Kombini Manifestle"><em class="k">Kombini</em><b><span style="--d:0">M</span><span style="--d:1">A</span><span style="--d:2">N</span><span style="--d:3">İ</span><span style="--d:4">F</span><span style="--d:5">E</span><span style="--d:6">S</span><span style="--d:7">T</span><span style="--d:8">L</span><span style="--d:9">E</span></b></h1>
       <p class="tagline"><span>YOUR STYLE.</span> <span>YOUR RULES.</span></p>
       <p class="tr">tarzın senin, kuralların senin</p>
       <div class="cta"><button class="go">LET'S STYLE ✦</button><button class="again">↺ tekrar izle</button></div>
@@ -154,7 +154,7 @@ export function playIntro({ name = "", onEnter, autostart = false }) {
     [18, () => { anim(model, [{ transform: "none" }, { transform: "rotate(-4deg) translateX(-5px) scale(1.04)" }], 0.3, "cubic-bezier(.2,1.6,.4,1)"); el.classList.add("pose"); pop(0.6); sfx("shutter", 18, 0.3); shake(0.4, 4); }],
     ...[18.5, 18.75, 19, 19.25, 19.5].map((b) => [b, () => { pop(0.16); paparazzi(1); sfx("shutter", b, 0.12); }]),
     [19.75, () => el.classList.add("black")],
-    // 20: BIG FIVE.
+    // 20: the title, Kombini Manifestle.
     [20, () => { el.classList.remove("black", "pose", "lit"); el.classList.add("title"); pop(1); shake(0.9, 10); sfx("boom", 20); }],
     [21.5, () => el.classList.add("tag1")],
     [22, () => el.classList.add("tag2")],
