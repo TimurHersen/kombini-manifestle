@@ -1,5 +1,6 @@
 import { CATS, SWATCHES, SEED_ITEMS, SEED_LOOKS, CONCEPTS, darken } from "./items.js";
 import { dollSVG, itemThumb, fitThumbs } from "./doll.js";
+import { playIntro } from "./intro.js";
 
 // ---------- state, kept on the phone ----------
 const KEY = "clothing-app-v2";
@@ -77,7 +78,8 @@ $("#sheet-wrap .sheet-bg").onclick = closeSheet;
 function today() {
   const [tr, en] = greeting();
   const todays = look(S.worn[dayKey()]);
-  const pick = todays || S.looks[Math.floor((Date.now() / 864e5) % S.looks.length)];
+  // With no saved looks yet, today's card shows the current studio outfit as a starting point.
+  const pick = todays || S.looks[Math.floor((Date.now() / 864e5) % S.looks.length)] || { id: "", name: "İlk kombinin", items: S.draft };
   const monday = new Date(); monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
   const days = [...Array(7)].map((_, i) => { const d = new Date(monday); d.setDate(d.getDate() + i); return d; });
   const owned = S.items.filter((i) => !i.wish);
@@ -98,7 +100,7 @@ function today() {
         <p class="kicker">${todays ? "bugün giydiğin" : "buna ne dersin?"}</p>
         <p class="today-name">${esc(pick.name)}</p>
         <ul class="mini-list">${Object.values(pick.items).map((id) => item(id)).filter(Boolean).map((i) => `<li>${esc(i.name)}</li>`).join("")}</ul>
-        ${todays ? `<button class="btn btn-ghost" data-act="change-today">değiştir</button>` : `<button class="btn btn-hot" data-act="wear" data-id="${pick.id}">bugün giy ✦</button><button class="btn btn-ghost" data-act="change-today">başka seç</button>`}
+        ${todays ? `<button class="btn btn-ghost" data-act="change-today">değiştir</button>` : !pick.id ? `<button class="btn btn-hot" data-act="go-studio">stüdyoda oluştur ✦</button>` : `<button class="btn btn-hot" data-act="wear" data-id="${pick.id}">bugün giy ✦</button><button class="btn btn-ghost" data-act="change-today">başka seç</button>`}
       </div>
     </div>
   </section>
@@ -118,6 +120,7 @@ function today() {
     <div class="stat"><b>${S.items.length - owned.length}</b><span>istek listesi</span></div>
   </section>
   ${fav && fav.worn ? `<p class="fav">✦ en çok giyilen: <b>${esc(fav.name)}</b> · ${fav.worn} kez</p>` : `<p class="fav">✦ kombin günlüğün ilk giydiğin kombinle başlar</p>`}
+  <button class="replay" data-act="intro">▶ açılış şovunu tekrar izle</button>
   <button class="rename" data-act="rename">${esc(S.name || "sen")} değil misin? adını değiştir</button>`;
 }
 
@@ -274,6 +277,7 @@ function wear(lookId, day = dayKey()) {
 }
 
 function chooseLookSheet(day) {
+  if (!S.looks.length) return toast("önce stüdyoda bir kombin kaydet ✧");
   const s = openSheet(`
     <h2 class="sheet-title">Ne giydin?</h2>
     <p class="sub">${longDate(new Date(day + "T12:00"))}</p>
@@ -396,6 +400,7 @@ $("#screen").addEventListener("click", (e) => {
     case "change-today": chooseLookSheet(dayKey()); break;
     case "day": S.worn[d.day] ? lookSheet(S.worn[d.day]) : chooseLookSheet(d.day); break;
     case "rename": showSplash(true); break;
+    case "intro": openIntro(); break;
   }
 });
 
@@ -424,8 +429,23 @@ function showSplash(askName) {
   }
 }
 
+// The opening show plays on the first visit of each browser session (or on request from Today).
+// After it, a first-time visitor still gets the name screen; everyone else goes straight in.
+function openIntro() {
+  playIntro({
+    name: S.name,
+    onEnter: () => {
+      sessionStorage.setItem("introSeen", "1");
+      const app = $("#app");
+      app.classList.remove("reveal"); void app.offsetWidth; app.classList.add("reveal");
+      if (!S.name) showSplash(true);
+    },
+  });
+}
+
 render();
-showSplash(false);
+if (sessionStorage.getItem("introSeen")) showSplash(false);
+else { $("#splash").classList.add("gone"); openIntro(); }
 setInterval(() => ui.tab === "today" && !$("#sheet-wrap").classList.contains("open") && $(".hero-clock") && ($(".hero-clock").firstChild.textContent = clock()), 15000);
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

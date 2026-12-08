@@ -42,6 +42,11 @@ export const TEMPLATES = {
   stagedress: `<path d="M74 104 Q100 97 126 104 L124 176 Q138 220 143 264 Q100 274 57 264 Q62 220 76 176 Z" fill="{c}"/>
     <path d="M76 176 Q100 182 124 176" stroke="url(#chrome)" stroke-width="4" fill="none"/>
     <path d="M86 140 l2 5 5 0 -4 3 1.5 5 -4.5 -3 -4.5 3 1.5 -5 -4 -3 5 0 Z M114 214 l2 5 5 0 -4 3 1.5 5 -4.5 -3 -4.5 3 1.5 -5 -4 -3 5 0 Z M80 236 l1.5 4 4 0 -3 2.5 1 4 -3.5 -2.5 -3.5 2.5 1 -4 -3 -2.5 4 0 Z M108 124 l1.5 4 4 0 -3 2.5 1 4 -3.5 -2.5 -3.5 2.5 1 -4 -3 -2.5 4 0 Z" fill="url(#chrome)"/>`,
+  gown: `<path d="M78 108 Q89 101 100 110 Q111 101 122 108 L120 180 Q125 232 120 298 L125 364 Q100 370 75 364 L80 298 Q75 232 80 180 Z" fill="{c}"/>
+    <path d="M78 108 Q89 101 100 110 Q111 101 122 108 L120 180 Q125 232 120 298 L125 364 Q100 370 75 364 L80 298 Q75 232 80 180 Z" fill="url(#sheen)"/>
+    <path d="M106 262 L117 365 L104 366 Z" fill="#f6d5c6"/>
+    <path d="M80 180 Q100 186 120 180" stroke="{d}" stroke-width="2" fill="none"/>
+    <path d="M78 108 Q89 101 100 110 Q111 101 122 108" stroke="{d}" stroke-width="1.5" fill="none"/>`,
   pleated: `<path d="M80 182 L120 182 L131 239 Q100 246 69 239 Z" fill="{c}"/>
     <path d="M80 182 L120 182 L131 239 Q100 246 69 239 Z" fill="url(#plaid)"/>
     <path d="M90 186 L84 242 M100 186 L100 245 M110 186 L116 242 M85 186 L76 240 M115 186 L124 240" stroke="{d}" stroke-width="1.2" opacity=".55"/>
@@ -134,6 +139,7 @@ export const SEED_ITEMS = [
   { id: "i21", name: "Siyah dantel bluz", brand: "Sahne gardırobu", cat: "tops", t: "lace", c: "#1b1722", d: "#000" },
   { id: "i5", name: "Bebek mavisi saten elbise", brand: "İkinci el", cat: "dresses", t: "slip", c: "#9fd8ff", d: "#5aa7d8" },
   { id: "i6", name: "Yıldızlı sahne elbisesi", brand: "Sahne gardırobu", cat: "dresses", t: "stagedress", c: "#1b1722", d: "#000", wish: true },
+  { id: "i27", name: "Şampanya saten gece elbisesi", brand: "Nişantaşı", cat: "dresses", t: "gown", c: "#e9c98b", d: "#a77d3c", wish: true },
   { id: "i7", name: "Pembe ekose pileli etek", brand: "Okul günleri", cat: "bottoms", t: "pleated", c: "#ff8cc6", d: "#c23a7e" },
   { id: "i22", name: "Zincirli deri mini etek", brand: "Sahne gardırobu", cat: "bottoms", t: "chainskirt", c: "#1b1722", d: "#000" },
   { id: "i23", name: "Kilim desenli mini etek", brand: "Kapalıçarşı", cat: "bottoms", t: "kilim", c: "#d8344f", d: "#1b1722", wish: true },
