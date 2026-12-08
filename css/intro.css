@@ -146,12 +146,16 @@ body.intro-on { overflow: hidden; }
 .in-title .big .k { font: 400 clamp(64px, 21vw, 170px)/0.8 var(--script); color: #ff7ac0; margin: 0 0 -0.14em -0.6em; transform: rotate(-7deg); opacity: 0; z-index: 1;
   text-shadow: 0 0 18px rgba(255, 46, 147, 0.8), 0 0 2px #fff; }
 #intro.title .big .k { animation: sign 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) 0.05s forwards; }
-@keyframes sign { from { opacity: 0; clip-path: inset(0 100% 0 0); transform: rotate(-7deg) translateX(-12px); } to { opacity: 1; clip-path: inset(0 -10% 0 0); transform: rotate(-7deg); } }
+/* The wipe's clip reaches well past the word on every side, so the script's swashes and glow are never cut to a box. */
+@keyframes sign { from { opacity: 0; clip-path: inset(-50% 100% -50% -30%); transform: rotate(-7deg) translateX(-12px); } to { opacity: 1; clip-path: inset(-50% -30% -50% -30%); transform: rotate(-7deg); } }
 .in-title .big b { display: block; white-space: nowrap; font: 900 clamp(36px, 10.9vw, 150px)/0.9 var(--display); letter-spacing: -0.045em; }
 .in-title .big b span {
   display: inline-block; background: linear-gradient(180deg, #fff 0%, #e3e5ef 40%, #8c90a3 52%, #fff 64%, #b9bdcc 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 0;
-  padding-top: 0.22em; margin-top: -0.22em; /* room for the dot of İ inside the painted area */
+  /* The gradient is only painted inside the letter's box, and the tight line-height and letter-spacing make that
+     box smaller than the glyph: padding on every side (taken back with negative margins) keeps the dot of İ,
+     the curves of S and the letter edges from being cut off. */
+  padding: 0.3em 0.08em 0.18em; margin: -0.3em -0.08em -0.18em;
 }
 #intro.title .big b span { animation: slam 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; animation-delay: calc(0.18s + var(--d) * 0.045s); }
 @keyframes slam { 0% { opacity: 0; transform: scale(2.8) translateY(-10%); filter: blur(14px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; transform: none; } }
