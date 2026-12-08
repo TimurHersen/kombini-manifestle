@@ -1,4 +1,4 @@
-/* DOLAP — an idol-concept closet. Y2K chrome, holographic photocards, a dark stage for dressing up. */
+/* Clothing App — an idol-concept closet. Y2K chrome, holographic photocards, a dark stage for dressing up. */
 :root {
   --ink: #160f1f;
   --ink-2: #4b3f5c;
@@ -333,3 +333,5 @@ body.dark #tabs button.on { background: rgba(255, 255, 255, 0.1); }
 #splash .s3 { right: 18%; top: 12%; font-size: 34px; animation-delay: 1.2s; } #splash .s4 { left: 16%; bottom: 14%; font-size: 30px; animation-delay: 1.8s; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+#splash .nazar { position: absolute; right: 26%; top: calc(var(--safe-t) + 9%); font-size: 30px; animation: float 4s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-8px) rotate(8deg); } }

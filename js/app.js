@@ -2,7 +2,7 @@ import { CATS, SWATCHES, SEED_ITEMS, SEED_LOOKS, CONCEPTS, darken } from "./item
 import { dollSVG, itemThumb, fitThumbs } from "./doll.js";
 
 // ---------- state, kept on the phone ----------
-const KEY = "dolap-v1";
+const KEY = "clothing-app-v2";
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 const S = load() || {
   name: "",
@@ -24,11 +24,18 @@ const buzz = () => navigator.vibrate && navigator.vibrate(8);
 
 function greeting() {
   const h = new Date().getHours();
-  if (h >= 5 && h < 12) return ["GÜNAYDIN", "good morning"];
-  if (h >= 12 && h < 18) return ["İYİ GÜNLER", "good afternoon"];
-  if (h >= 18 && h < 23) return ["İYİ AKŞAMLAR", "good evening"];
-  return ["İYİ GECELER", "good night"];
+  if (h >= 5 && h < 12) return ["GÜNAYDIN", "sahne seni bekliyor"];
+  if (h >= 12 && h < 18) return ["İYİ GÜNLER", "bugün parlama günü"];
+  if (h >= 18 && h < 23) return ["İYİ AKŞAMLAR", "gece konseri var"];
+  return ["İYİ GECELER", "yarının kombini hazır mı?"];
 }
+// Turkish possessive for a name: Elif → Elif'in, Ayşe → Ayşe'nin, Duru → Duru'nun.
+function possessive(name) {
+  const v = [...name.toLowerCase()].reverse().find((ch) => "aıoueiöü".includes(ch)) || "e";
+  const suf = { a: "ın", ı: "ın", o: "un", u: "un", e: "in", i: "in", ö: "ün", ü: "ün" }[v];
+  return name + "'" + ("aıoueiöü".includes(name.slice(-1).toLowerCase()) ? "n" : "") + suf;
+}
+const longDate = (d = new Date()) => d.toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
 const clock = () => new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
 
 // ---------- shared pieces ----------
@@ -36,7 +43,7 @@ function photocard(l, n, cls = "") {
   return `<div class="pc ${cls}" data-look="${l.id}">
     <div class="pc-holo"></div>
     <div class="pc-stage">${dollSVG(l.items, S.items)}</div>
-    <div class="pc-top"><span>DOLAP</span><span>No.${String(n).padStart(2, "0")}</span></div>
+    <div class="pc-top"><span>CLOTHING APP</span><span>No.${String(n).padStart(2, "0")}</span></div>
     <div class="pc-meta"><span class="pc-name">${esc(l.name)}</span><span class="pc-bar"></span></div>
   </div>`;
 }
@@ -78,40 +85,40 @@ function today() {
   return `
   <header class="hero">
     <div class="tag chrome-tag">${tr} ✦ ${en}</div>
-    <h1 class="title"><span class="who">${esc(S.name || "your")}'s</span><span class="chrome-text big">closet</span></h1>
-    <div class="hero-clock">${clock()}<small>${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</small></div>
+    <h1 class="title"><span class="who">${esc(S.name ? possessive(S.name) : "senin")}</span><span class="chrome-text big">dolabı</span></h1>
+    <div class="hero-clock">${clock()}<small>${longDate()}</small></div>
     <span class="spark h1">✦</span><span class="spark h2">✧</span>
   </header>
-  <div class="marquee" aria-hidden="true"><div>${"NEW ERA ✦ COMEBACK SEASON ✦ OUTFIT OF THE DAY ✦ STAGE READY ✦ ".repeat(4)}</div></div>
+  <div class="marquee" aria-hidden="true"><div>${"YENİ DÖNEM ✦ COMEBACK SEZONU ✦ GÜNÜN KOMBİNİ ✦ SAHNEYE HAZIR ✦ TOZ PEMBE ✦ ".repeat(4)}</div></div>
   <section class="block">
-    <div class="block-head"><h2>${todays ? "Today's concept" : "Today's pick"}</h2><span class="pill ${todays ? "pill-hot" : ""}">${todays ? "wearing ✓" : "suggested"}</span></div>
+    <div class="block-head"><h2>${todays ? "Bugünün konsepti" : "Bugünün önerisi"}</h2><span class="pill ${todays ? "pill-hot" : ""}">${todays ? "giyildi ✓" : "öneri"}</span></div>
     <div class="today-row">
       ${photocard(pick, S.looks.indexOf(pick) + 1, "pc-big tilt")}
       <div class="today-side">
-        <p class="kicker">${todays ? "you're wearing" : "how about"}</p>
+        <p class="kicker">${todays ? "bugün giydiğin" : "buna ne dersin?"}</p>
         <p class="today-name">${esc(pick.name)}</p>
         <ul class="mini-list">${Object.values(pick.items).map((id) => item(id)).filter(Boolean).map((i) => `<li>${esc(i.name)}</li>`).join("")}</ul>
-        ${todays ? `<button class="btn btn-ghost" data-act="change-today">change</button>` : `<button class="btn btn-hot" data-act="wear" data-id="${pick.id}">wear today ✦</button><button class="btn btn-ghost" data-act="change-today">pick another</button>`}
+        ${todays ? `<button class="btn btn-ghost" data-act="change-today">değiştir</button>` : `<button class="btn btn-hot" data-act="wear" data-id="${pick.id}">bugün giy ✦</button><button class="btn btn-ghost" data-act="change-today">başka seç</button>`}
       </div>
     </div>
   </section>
   <section class="block">
-    <div class="block-head"><h2>This week</h2><span class="sub">tap a day</span></div>
+    <div class="block-head"><h2>Bu hafta</h2><span class="sub">bir güne dokun</span></div>
     <div class="week">${days.map((d) => {
       const k = dayKey(d), l = look(S.worn[k]), isT = k === dayKey();
       return `<button class="day ${isT ? "is-today" : ""} ${l ? "has" : ""}" data-act="day" data-day="${k}">
-        <span class="dn">${d.toLocaleDateString("en-GB", { weekday: "short" }).slice(0, 2)}</span>
+        <span class="dn">${d.toLocaleDateString("tr-TR", { weekday: "short" }).slice(0, 3)}</span>
         <span class="dd">${d.getDate()}</span>
         <span class="dl">${l ? dollSVG(l.items, S.items) : isT ? "+" : "·"}</span></button>`;
     }).join("")}</div>
   </section>
   <section class="stats">
-    <div class="stat"><b>${owned.length}</b><span>pieces</span></div>
-    <div class="stat"><b>${S.looks.length}</b><span>looks</span></div>
-    <div class="stat"><b>${S.items.length - owned.length}</b><span>wishlist</span></div>
+    <div class="stat"><b>${owned.length}</b><span>parça</span></div>
+    <div class="stat"><b>${S.looks.length}</b><span>kombin</span></div>
+    <div class="stat"><b>${S.items.length - owned.length}</b><span>istek listesi</span></div>
   </section>
-  ${fav && fav.worn ? `<p class="fav">✦ most worn: <b>${esc(fav.name)}</b> · ${fav.worn}×</p>` : `<p class="fav">✦ wear a look to start your outfit diary</p>`}
-  <button class="rename" data-act="rename">not ${esc(S.name || "you")}? change name</button>`;
+  ${fav && fav.worn ? `<p class="fav">✦ en çok giyilen: <b>${esc(fav.name)}</b> · ${fav.worn} kez</p>` : `<p class="fav">✦ kombin günlüğün ilk giydiğin kombinle başlar</p>`}
+  <button class="rename" data-act="rename">${esc(S.name || "sen")} değil misin? adını değiştir</button>`;
 }
 
 // ---------- Closet ----------
@@ -122,14 +129,14 @@ function closet() {
   return `
   <header class="page-head">
     <div class="seg">
-      <button class="${ui.closetView === "closet" ? "on" : ""}" data-act="view" data-v="closet">Closet</button>
-      <button class="${ui.closetView === "wish" ? "on" : ""}" data-act="view" data-v="wish">Wishlist ♡</button>
+      <button class="${ui.closetView === "closet" ? "on" : ""}" data-act="view" data-v="closet">Dolap</button>
+      <button class="${ui.closetView === "wish" ? "on" : ""}" data-act="view" data-v="wish">İstek listesi ♡</button>
     </div>
-    <h1 class="page-title">${ui.closetView === "wish" ? "Wish<span class='chrome-text'>list</span>" : "My <span class='chrome-text'>closet</span>"}</h1>
-    <label class="search"><span>⌕</span><input id="q" placeholder="search pieces or brands" value="${esc(ui.q)}"></label>
+    <h1 class="page-title">${ui.closetView === "wish" ? "İstek <span class='chrome-text'>listem</span>" : "Dolab<span class='chrome-text'>ım</span>"}</h1>
+    <label class="search"><span>⌕</span><input id="q" placeholder="parça ya da marka ara" value="${esc(ui.q)}"></label>
   </header>
   <div class="chips">
-    <button class="chip ${ui.cat === "all" ? "on" : ""}" data-act="cat" data-c="all">All</button>
+    <button class="chip ${ui.cat === "all" ? "on" : ""}" data-act="cat" data-c="all">Tümü</button>
     ${CATS.map((c) => `<button class="chip ${ui.cat === c.id ? "on" : ""}" data-act="cat" data-c="${c.id}">${c.label}</button>`).join("")}
   </div>
   <div class="grid">
@@ -137,9 +144,9 @@ function closet() {
         <span class="card-img">${itemThumb(i)}</span>
         ${i.wish ? `<span class="card-heart">♡</span>` : i.worn ? `<span class="card-worn">${i.worn}×</span>` : ""}
         <span class="card-brand">${esc(i.brand)}</span><span class="card-name">${esc(i.name)}</span></button>`).join("")}
-    ${list.length ? "" : `<p class="empty">nothing here yet ✧</p>`}
+    ${list.length ? "" : `<p class="empty">burada henüz bir şey yok ✧</p>`}
   </div>
-  <button class="fab" data-act="add" aria-label="Add a piece">+</button>`;
+  <button class="fab" data-act="add" aria-label="Parça ekle">+</button>`;
 }
 
 // ---------- Studio (outfit builder) ----------
@@ -155,8 +162,8 @@ function studio() {
   }).join("");
   return `
   <header class="studio-head">
-    <div><p class="tag dark-tag">✦ STUDIO</p><h1 class="page-title light">Dress the <span class="holo-text">stage</span></h1></div>
-    <button class="btn btn-chrome" data-act="save-look">save look</button>
+    <div><p class="tag dark-tag">✦ STÜDYO</p><h1 class="page-title light">Sahneyi <span class="holo-text">giydir</span></h1></div>
+    <button class="btn btn-chrome" data-act="save-look">kombini kaydet</button>
   </header>
   <div class="stage">
     <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div>
@@ -164,8 +171,8 @@ function studio() {
     <span class="spark st1">✦</span><span class="spark st2">✧</span><span class="spark st3">✦</span>
     <div class="doll-wrap" id="doll">${dollSVG(S.draft, S.items, { dark: true })}</div>
     <div class="stage-tools">
-      <button class="round" data-act="shuffle" aria-label="Shuffle">⤮</button>
-      <button class="round" data-act="clear" aria-label="Clear">↺</button>
+      <button class="round" data-act="shuffle" aria-label="Karıştır">⤮</button>
+      <button class="round" data-act="clear" aria-label="Temizle">↺</button>
     </div>
   </div>
   <div class="rows">${rows}</div>`;
@@ -203,13 +210,13 @@ function shuffle() {
 function looks() {
   return `
   <header class="page-head">
-    <p class="tag chrome-tag">✦ PHOTOCARD BINDER</p>
-    <h1 class="page-title">My <span class="chrome-text">looks</span></h1>
-    <p class="sub">${S.looks.length} concepts collected</p>
+    <p class="tag chrome-tag">✦ PHOTOCARD ALBÜMÜ</p>
+    <h1 class="page-title">Kombin<span class="chrome-text">lerim</span></h1>
+    <p class="sub">${S.looks.length} konsept toplandı</p>
   </header>
   <div class="binder">
     ${S.looks.map((l, n) => `<button class="binder-slot" style="--i:${n}" data-act="look" data-id="${l.id}">${photocard(l, n + 1)}</button>`).join("")}
-    <button class="binder-slot new" data-act="go-studio"><span>✦</span>new look</button>
+    <button class="binder-slot new" data-act="go-studio"><span>✦</span>yeni kombin</button>
   </div>`;
 }
 
@@ -220,22 +227,22 @@ function itemSheet(id) {
     <div class="sheet-hero"><div class="sheet-thumb">${itemThumb(i)}</div></div>
     <p class="card-brand">${esc(i.brand)} · ${CATS.find((c) => c.id === i.cat).label}</p>
     <h2 class="sheet-title">${esc(i.name)}</h2>
-    <p class="sub">${i.wish ? "on your wishlist ♡" : `worn ${i.worn} time${i.worn === 1 ? "" : "s"}`}</p>
+    <p class="sub">${i.wish ? "istek listende ♡" : i.worn ? `${i.worn} kez giyildi` : "henüz giyilmedi"}</p>
     <div class="btns">
-      ${i.photo ? "" : `<button class="btn btn-hot" data-s="try">try it on ✦</button>`}
-      ${i.wish ? `<button class="btn btn-chrome" data-s="got">I got it!</button>` : `<button class="btn btn-ghost" data-s="wish">move to wishlist</button>`}
-      <button class="btn btn-text" data-s="del">remove piece</button>
+      ${i.photo ? "" : `<button class="btn btn-hot" data-s="try">üstünde dene ✦</button>`}
+      ${i.wish ? `<button class="btn btn-chrome" data-s="got">aldım! ✦</button>` : `<button class="btn btn-ghost" data-s="wish">istek listesine taşı</button>`}
+      <button class="btn btn-text" data-s="del">parçayı sil</button>
     </div>`);
   s.onclick = (e) => {
     const a = e.target.closest("[data-s]")?.dataset.s;
     if (a === "try") { pick(i.cat, i.id); closeSheet(); go("studio"); }
-    if (a === "got") { i.wish = false; save(); closeSheet(); toast("added to your closet ✦"); render(); }
-    if (a === "wish") { i.wish = true; save(); closeSheet(); toast("moved to wishlist ♡"); render(); }
+    if (a === "got") { i.wish = false; save(); closeSheet(); toast("dolabına eklendi ✦"); render(); }
+    if (a === "wish") { i.wish = true; save(); closeSheet(); toast("istek listesine taşındı ♡"); render(); }
     if (a === "del") {
       S.items = S.items.filter((x) => x !== i);
       S.looks.forEach((l) => Object.keys(l.items).forEach((k) => l.items[k] === i.id && delete l.items[k]));
       Object.keys(S.draft).forEach((k) => S.draft[k] === i.id && delete S.draft[k]);
-      save(); closeSheet(); toast("removed"); render();
+      save(); closeSheet(); toast("silindi"); render();
     }
   };
 }
@@ -246,15 +253,15 @@ function lookSheet(id) {
     <div class="sheet-card">${photocard(l, S.looks.indexOf(l) + 1, "pc-big")}</div>
     <h2 class="sheet-title center">${esc(l.name)}</h2>
     <div class="btns">
-      <button class="btn btn-hot" data-s="wear">wear today ✦</button>
-      <button class="btn btn-ghost" data-s="edit">open in studio</button>
-      <button class="btn btn-text" data-s="del">delete look</button>
+      <button class="btn btn-hot" data-s="wear">bugün bunu giy ✦</button>
+      <button class="btn btn-ghost" data-s="edit">stüdyoda aç</button>
+      <button class="btn btn-text" data-s="del">kombini sil</button>
     </div>`, "sheet-look");
   s.onclick = (e) => {
     const a = e.target.closest("[data-s]")?.dataset.s;
     if (a === "wear") { wear(l.id); closeSheet(); go("today"); }
     if (a === "edit") { S.draft = { ...l.items }; save(); closeSheet(); go("studio"); }
-    if (a === "del") { S.looks = S.looks.filter((x) => x !== l); save(); closeSheet(); toast("look deleted"); render(); }
+    if (a === "del") { S.looks = S.looks.filter((x) => x !== l); save(); closeSheet(); toast("kombin silindi"); render(); }
   };
 }
 
@@ -263,13 +270,13 @@ function wear(lookId, day = dayKey()) {
   if (prev) Object.values(prev.items).forEach((id) => item(id) && (item(id).worn = Math.max(0, item(id).worn - 1)));
   S.worn[day] = lookId;
   Object.values(look(lookId).items).forEach((id) => item(id) && item(id).worn++);
-  save(); toast("outfit logged ✦ slay");
+  save(); toast("günlüğe eklendi ✦ sahne senin");
 }
 
 function chooseLookSheet(day) {
   const s = openSheet(`
-    <h2 class="sheet-title">What did you wear?</h2>
-    <p class="sub">${new Date(day + "T12:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</p>
+    <h2 class="sheet-title">Ne giydin?</h2>
+    <p class="sub">${longDate(new Date(day + "T12:00"))}</p>
     <div class="choose">${S.looks.map((l, n) => `<button data-s="${l.id}">${photocard(l, n + 1)}</button>`).join("")}</div>`);
   s.onclick = (e) => {
     const id = e.target.closest("[data-s]")?.dataset.s;
@@ -278,14 +285,14 @@ function chooseLookSheet(day) {
 }
 
 function saveLookSheet() {
-  if (!Object.keys(S.draft).length) return toast("dress the stage first ✧");
+  if (!Object.keys(S.draft).length) return toast("önce sahneyi giydir ✧");
   const sug = CONCEPTS[Math.floor(Math.random() * CONCEPTS.length)];
   const s = openSheet(`
-    <h2 class="sheet-title">Name this concept</h2>
+    <h2 class="sheet-title">Konseptine bir isim ver</h2>
     <div class="sheet-card small">${photocard({ id: "", name: sug, items: S.draft }, S.looks.length + 1, "pc-big")}</div>
     <input class="field" id="look-name" value="${esc(sug)}" maxlength="28">
     <div class="chips wrap">${CONCEPTS.slice(0, 8).map((c) => `<button class="chip" data-n="${esc(c)}">${esc(c)}</button>`).join("")}</div>
-    <div class="btns"><button class="btn btn-hot" data-s="ok">add to binder ✦</button></div>`);
+    <div class="btns"><button class="btn btn-hot" data-s="ok">albüme ekle ✦</button></div>`);
   const inp = $("#look-name", s);
   inp.oninput = () => ($(".pc-name", s).textContent = inp.value);
   s.onclick = (e) => {
@@ -293,7 +300,7 @@ function saveLookSheet() {
     if (n) { inp.value = n; inp.oninput(); }
     if (e.target.closest("[data-s='ok']")) {
       S.looks.unshift({ id: uid("l"), name: inp.value.trim() || sug, items: { ...S.draft }, created: Date.now() });
-      save(); closeSheet(); toast("new photocard collected ✦"); go("looks");
+      save(); closeSheet(); toast("yeni photocard toplandı ✦"); go("looks");
     }
   };
 }
@@ -310,18 +317,18 @@ function addSheet() {
     fitThumbs(s);
   };
   const s = openSheet(`
-    <h2 class="sheet-title">Add a piece</h2>
+    <h2 class="sheet-title">Parça ekle</h2>
     <div class="add-top"><div class="add-prev"></div>
-      <label class="photo-btn">📷 add photo<input type="file" accept="image/*" id="photo" hidden></label></div>
-    <input class="field" id="add-name" placeholder="name (e.g. cherry print top)" maxlength="30">
-    <input class="field" id="add-brand" placeholder="brand or where it's from" maxlength="24">
-    <p class="label">category</p>
+      <label class="photo-btn">📷 fotoğraf ekle<input type="file" accept="image/*" id="photo" hidden></label></div>
+    <input class="field" id="add-name" placeholder="isim (ör. kiraz desenli bluz)" maxlength="30">
+    <input class="field" id="add-brand" placeholder="marka ya da nereden aldığın" maxlength="24">
+    <p class="label">kategori</p>
     <div class="chips wrap">${CATS.map((c) => `<button class="chip" data-cat="${c.id}">${c.label}</button>`).join("")}</div>
-    <p class="label">style</p><div class="styles rail"></div>
-    <p class="label">colour</p>
+    <p class="label">model</p><div class="styles rail"></div>
+    <p class="label">renk</p>
     <div class="swatches">${SWATCHES.map((c) => `<button class="sw" data-c="${c}" style="--c:${c}"></button>`).join("")}</div>
-    <label class="check"><input type="checkbox" id="add-wish"> it's on my wishlist</label>
-    <div class="btns"><button class="btn btn-hot" data-s="ok">add to closet ✦</button></div>`);
+    <label class="check"><input type="checkbox" id="add-wish"> istek listeme ekle</label>
+    <div class="btns"><button class="btn btn-hot" data-s="ok">dolaba ekle ✦</button></div>`);
   draw();
   $("#photo", s).onchange = (e) => {
     const f = e.target.files[0]; if (!f) return;
@@ -340,10 +347,10 @@ function addSheet() {
     if (b.dataset.t) { st.t = b.dataset.t; draw(); }
     if (b.dataset.c) { st.c = b.dataset.c; draw(); }
     if (b.dataset.s === "ok") {
-      const name = $("#add-name", s).value.trim() || "New " + CATS.find((c) => c.id === st.cat).label.toLowerCase().replace(/s$/, "");
+      const name = $("#add-name", s).value.trim() || "Yeni parça";
       const wish = $("#add-wish", s).checked;
-      S.items.unshift({ id: uid("i"), name, brand: $("#add-brand", s).value.trim() || "My closet", cat: st.cat, t: st.t, c: st.c, d: darken(st.c), photo: st.photo, worn: 0, wish });
-      save(); closeSheet(); ui.closetView = wish ? "wish" : "closet"; ui.cat = "all"; toast("new piece added ✦"); render();
+      S.items.unshift({ id: uid("i"), name, brand: $("#add-brand", s).value.trim() || "Dolabımdan", cat: st.cat, t: st.t, c: st.c, d: darken(st.c), photo: st.photo, worn: 0, wish });
+      save(); closeSheet(); ui.closetView = wish ? "wish" : "closet"; ui.cat = "all"; toast("yeni parça eklendi ✦"); render();
     }
   };
 }
@@ -398,19 +405,19 @@ function showSplash(askName) {
   sp.classList.remove("gone");
   const tick = () => {
     $("#splash-clock").textContent = clock();
-    $("#splash-date").textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+    $("#splash-date").textContent = longDate();
   };
   tick(); clearInterval(showSplash.t); showSplash.t = setInterval(tick, 1000);
   const form = $("#name-form");
   const enter = () => { sp.classList.add("gone"); clearInterval(showSplash.t); render(); };
   if (!S.name || askName) {
-    $("#splash-hello").innerHTML = "welcome to<br>your closet";
+    $("#splash-hello").innerHTML = "dolabına<br>hoş geldin";
     form.hidden = false; $("#splash-tap").hidden = true;
     $("#name-in").value = S.name;
-    form.onsubmit = (e) => { e.preventDefault(); S.name = $("#name-in").value.trim() || "superstar"; save(); enter(); };
+    form.onsubmit = (e) => { e.preventDefault(); S.name = $("#name-in").value.trim() || "yıldız"; save(); enter(); };
     sp.onclick = null;
   } else {
-    $("#splash-hello").innerHTML = `welcome to your<br>closet, ${esc(S.name)}`;
+    $("#splash-hello").innerHTML = `dolabına hoş geldin,<br>${esc(S.name)}`;
     form.hidden = true; $("#splash-tap").hidden = false;
     sp.onclick = enter;
     setTimeout(() => !sp.classList.contains("gone") && enter(), 3200);

@@ -3,13 +3,13 @@
 // {c} is the main colour and {d} a darker accent, so a new piece can reuse a drawing in any colour.
 
 export const CATS = [
-  { id: "tops", label: "Tops" },
-  { id: "dresses", label: "Dresses" },
-  { id: "bottoms", label: "Bottoms" },
-  { id: "outer", label: "Outerwear" },
-  { id: "shoes", label: "Shoes" },
-  { id: "bags", label: "Bags" },
-  { id: "acc", label: "Accessories" },
+  { id: "tops", label: "Üstler" },
+  { id: "dresses", label: "Elbiseler" },
+  { id: "bottoms", label: "Altlar" },
+  { id: "outer", label: "Ceketler" },
+  { id: "shoes", label: "Ayakkabılar" },
+  { id: "bags", label: "Çantalar" },
+  { id: "acc", label: "Aksesuarlar" },
 ];
 
 export const SWATCHES = [
@@ -98,41 +98,72 @@ export const TEMPLATES = {
     <path d="M97 54 L103 54" stroke="{d}" stroke-width="1.5"/>`,
   choker: `<path d="M91 88 Q100 93 109 88" stroke="{c}" stroke-width="3.5" fill="none"/>
     <path d="M100 93 l2 5 5 0 -4 3 1.5 5 -4.5 -3 -4.5 3 1.5 -5 -4 -3 5 0 Z" fill="url(#chrome)"/>`,
+  lace: `<path d="M74 104 Q64 108 62 130 L57 200 L66 202 L75 140 Z M126 104 Q136 108 138 130 L143 200 L134 202 L125 140 Z" fill="{c}" opacity=".55"/>
+    <path d="M74 104 Q64 108 62 130 L57 200 L66 202 L75 140 Z M126 104 Q136 108 138 130 L143 200 L134 202 L125 140 Z" fill="url(#lace)"/>
+    <path d="M74 103 Q100 97 126 103 L123 176 Q100 181 77 176 Z" fill="{c}"/>
+    <path d="M74 103 Q100 97 126 103 L123 176 Q100 181 77 176 Z" fill="url(#lace)"/>
+    <path d="M89 100 L100 117 L111 100 Z" fill="#f6d5c6"/>
+    <path d="M80 177 a3 3 0 0 0 6 0 a3 3 0 0 0 6 0 a3 3 0 0 0 6 0 a3 3 0 0 0 6 0 a3 3 0 0 0 6 0 a3 3 0 0 0 6 0 a3 3 0 0 0 6 0" fill="{c}" stroke="{c}" stroke-width="1"/>`,
+  fur: `<path d="M69 104 Q60 110 59 134 L56 166 L70 168 L74 140 Z M131 104 Q140 110 141 134 L144 166 L130 168 L126 140 Z" fill="{c}"/>
+    <path d="M68 102 Q84 96 94 100 L92 138 Q80 145 70 140 Z M132 102 Q116 96 106 100 L108 138 Q120 145 130 140 Z" fill="{c}"/>
+    <path d="M94 100 L92 138 Q80 145 70 140 M106 100 L108 138 Q120 145 130 140 M56 166 L70 168 M144 166 L130 168 M68 102 Q84 96 94 100 M132 102 Q116 96 106 100" stroke="{c}" stroke-width="8" stroke-linecap="round" stroke-dasharray="0.1 5.5" fill="none"/>
+    <path d="M74 112 Q78 124 76 134 M126 112 Q122 124 124 134 M64 130 L62 156 M136 130 L138 156" stroke="#fff" stroke-width="2" opacity=".35" fill="none" stroke-linecap="round"/>`,
+  kilim: `<path d="M80 182 L120 182 L128 237 Q100 243 72 237 Z" fill="{c}"/>
+    <path d="M78 194 L122 194 M77 205 L123 205 M74 222 L126 222" stroke="#fff5e6" stroke-width="1.5"/>
+    <path d="M84 196 l4 4.5 -4 4.5 -4 -4.5 Z M94 196 l4 4.5 -4 4.5 -4 -4.5 Z M104 196 l4 4.5 -4 4.5 -4 -4.5 Z M114 196 l4 4.5 -4 4.5 -4 -4.5 Z" fill="{d}"/>
+    <path d="M80 209 l5 6 -5 6 -5 -6 Z M92 209 l5 6 -5 6 -5 -6 Z M108 209 l5 6 -5 6 -5 -6 Z M120 209 l5 6 -5 6 -5 -6 Z M100 210 l4 5 -4 5 -4 -5 Z" fill="#fff5e6"/>
+    <path d="M73 238 Q100 244 127 238" stroke="{d}" stroke-width="4" stroke-dasharray="1.5 2" fill="none"/>
+    <rect x="80" y="181" width="40" height="5" fill="{d}"/>`,
+  chainskirt: `<path d="M80 182 L120 182 L125 229 Q100 234 75 229 Z" fill="{c}"/>
+    <path d="M86 190 L83 228 M114 190 L117 228" stroke="#fff" stroke-width="1.5" opacity=".2"/>
+    <path d="M77 194 Q100 202 123 194" stroke="url(#chrome)" stroke-width="3" fill="none" stroke-dasharray="4 2"/>
+    <path d="M88 198 Q100 216 112 198" stroke="url(#chrome)" stroke-width="2.5" fill="none" stroke-dasharray="3 2"/>
+    <rect x="80" y="181" width="40" height="5" fill="{d}"/>`,
+  nazar: `<path d="M90 86 Q100 97 110 86" stroke="#1b1722" stroke-width="1.5" fill="none"/>
+    <circle cx="100" cy="100" r="6.5" fill="{c}" stroke="{d}" stroke-width="1"/><circle cx="100" cy="100" r="4.3" fill="#fff"/>
+    <circle cx="100" cy="100" r="2.8" fill="#7fd0ff"/><circle cx="100" cy="100" r="1.4" fill="#111"/>`,
 };
 
-// The starter closet: a few pieces in each category, two of them only on the wishlist.
+// The starter closet: a few pieces in each category, some of them only on the wishlist.
+// Stage pieces (black lace, fur, chains, platform boots) follow the Turkish girl-group look; kilim and nazar add local touches.
 export const SEED_ITEMS = [
-  { id: "i1", name: "Star baby tee", brand: "Kadıköy vintage", cat: "tops", t: "babytee", c: "#ff8cc6", d: "#d6438c" },
-  { id: "i2", name: "Lilac lace-up corset", brand: "Handmade", cat: "tops", t: "corset", c: "#c7a6ff", d: "#7d5bd6" },
-  { id: "i3", name: "Sailor collar blouse", brand: "Thrifted", cat: "tops", t: "sailor", c: "#ffffff", d: "#22264a" },
-  { id: "i4", name: "Off-shoulder knit", brand: "Moda street", cat: "tops", t: "offshoulder", c: "#1b1722", d: "#000" },
-  { id: "i5", name: "Baby blue slip dress", brand: "Thrifted", cat: "dresses", t: "slip", c: "#9fd8ff", d: "#5aa7d8" },
-  { id: "i6", name: "Starlight stage dress", brand: "Stage wardrobe", cat: "dresses", t: "stagedress", c: "#1b1722", d: "#000", wish: true },
-  { id: "i7", name: "Pink plaid pleated mini", brand: "School days", cat: "bottoms", t: "pleated", c: "#ff8cc6", d: "#c23a7e" },
-  { id: "i8", name: "Silver wide cargos", brand: "Bağdat Cd.", cat: "bottoms", t: "cargo", c: "#c9ccd6", d: "#7b7f8e" },
-  { id: "i9", name: "Belted denim mini", brand: "Thrifted", cat: "bottoms", t: "denimmini", c: "#7ea6e0", d: "#3d6bb3" },
-  { id: "i10", name: "Leather shorts", brand: "Moda street", cat: "bottoms", t: "shorts", c: "#1b1722", d: "#000" },
-  { id: "i11", name: "Pink varsity jacket", brand: "Fan club", cat: "outer", t: "varsity", c: "#ffb3d9", d: "#fff5e6" },
-  { id: "i12", name: "Cropped moto jacket", brand: "Thrifted", cat: "outer", t: "moto", c: "#1b1722", d: "#2e2838", wish: true },
-  { id: "i13", name: "White platform boots", brand: "Stage wardrobe", cat: "shoes", t: "boots", c: "#fbf7ff", d: "#c9ccd6" },
-  { id: "i14", name: "Mary Janes + socks", brand: "School days", cat: "shoes", t: "maryjane", c: "#1b1722", d: "#000" },
-  { id: "i15", name: "Chrome chunky sneakers", brand: "Bağdat Cd.", cat: "shoes", t: "sneakers", c: "#c9ccd6", d: "#7b7f8e" },
-  { id: "i16", name: "Heart chain bag", brand: "Handmade", cat: "bags", t: "heartbag", c: "#ff3d9a", d: "#b8126a" },
-  { id: "i17", name: "Mini shoulder bag", brand: "Thrifted", cat: "bags", t: "shoulderbag", c: "#c7a6ff", d: "#5b3fb0" },
-  { id: "i18", name: "Satin hair bow", brand: "Handmade", cat: "acc", t: "bow", c: "#ff8cc6", d: "#d6438c" },
-  { id: "i19", name: "Heart sunglasses", brand: "Fan club", cat: "acc", t: "hearts", c: "#ff3d9a", d: "#8a0f4c" },
-  { id: "i20", name: "Star choker", brand: "Kapalıçarşı", cat: "acc", t: "choker", c: "#1b1722", d: "#000" },
+  { id: "i1", name: "Yıldızlı baby tee", brand: "Kadıköy vintage", cat: "tops", t: "babytee", c: "#ff8cc6", d: "#d6438c" },
+  { id: "i2", name: "Lila bağcıklı korse", brand: "El yapımı", cat: "tops", t: "corset", c: "#c7a6ff", d: "#7d5bd6" },
+  { id: "i3", name: "Denizci yakalı bluz", brand: "İkinci el", cat: "tops", t: "sailor", c: "#ffffff", d: "#22264a" },
+  { id: "i4", name: "Omzu açık siyah triko", brand: "Moda sokak", cat: "tops", t: "offshoulder", c: "#1b1722", d: "#000" },
+  { id: "i21", name: "Siyah dantel bluz", brand: "Sahne gardırobu", cat: "tops", t: "lace", c: "#1b1722", d: "#000" },
+  { id: "i5", name: "Bebek mavisi saten elbise", brand: "İkinci el", cat: "dresses", t: "slip", c: "#9fd8ff", d: "#5aa7d8" },
+  { id: "i6", name: "Yıldızlı sahne elbisesi", brand: "Sahne gardırobu", cat: "dresses", t: "stagedress", c: "#1b1722", d: "#000", wish: true },
+  { id: "i7", name: "Pembe ekose pileli etek", brand: "Okul günleri", cat: "bottoms", t: "pleated", c: "#ff8cc6", d: "#c23a7e" },
+  { id: "i22", name: "Zincirli deri mini etek", brand: "Sahne gardırobu", cat: "bottoms", t: "chainskirt", c: "#1b1722", d: "#000" },
+  { id: "i23", name: "Kilim desenli mini etek", brand: "Kapalıçarşı", cat: "bottoms", t: "kilim", c: "#d8344f", d: "#1b1722", wish: true },
+  { id: "i8", name: "Gümüş bol kargo", brand: "Bağdat Cd.", cat: "bottoms", t: "cargo", c: "#c9ccd6", d: "#7b7f8e" },
+  { id: "i9", name: "Kemerli kot mini", brand: "İkinci el", cat: "bottoms", t: "denimmini", c: "#7ea6e0", d: "#3d6bb3" },
+  { id: "i10", name: "Deri şort", brand: "Moda sokak", cat: "bottoms", t: "shorts", c: "#1b1722", d: "#000" },
+  { id: "i24", name: "Toz pembe kürk bolero", brand: "Nişantaşı", cat: "outer", t: "fur", c: "#ffc2df", d: "#e58ab8" },
+  { id: "i11", name: "Pembe kolej ceketi", brand: "Fan kulübü", cat: "outer", t: "varsity", c: "#ffb3d9", d: "#fff5e6" },
+  { id: "i12", name: "Kısa deri ceket", brand: "İkinci el", cat: "outer", t: "moto", c: "#1b1722", d: "#2e2838", wish: true },
+  { id: "i25", name: "Siyah platform çizme", brand: "Sahne gardırobu", cat: "shoes", t: "boots", c: "#1b1722", d: "#000" },
+  { id: "i13", name: "Beyaz platform çizme", brand: "Sahne gardırobu", cat: "shoes", t: "boots", c: "#fbf7ff", d: "#c9ccd6" },
+  { id: "i14", name: "Babet + çorap", brand: "Okul günleri", cat: "shoes", t: "maryjane", c: "#1b1722", d: "#000" },
+  { id: "i15", name: "Krom kalın taban spor", brand: "Bağdat Cd.", cat: "shoes", t: "sneakers", c: "#c9ccd6", d: "#7b7f8e" },
+  { id: "i16", name: "Zincirli kalp çanta", brand: "El yapımı", cat: "bags", t: "heartbag", c: "#ff3d9a", d: "#b8126a" },
+  { id: "i17", name: "Mini omuz çantası", brand: "İkinci el", cat: "bags", t: "shoulderbag", c: "#c7a6ff", d: "#5b3fb0" },
+  { id: "i18", name: "Saten saç fiyonku", brand: "El yapımı", cat: "acc", t: "bow", c: "#ff8cc6", d: "#d6438c" },
+  { id: "i26", name: "Nazar boncuğu kolye", brand: "Kapalıçarşı", cat: "acc", t: "nazar", c: "#1f5fd6", d: "#123a8a" },
+  { id: "i19", name: "Kalp gözlük", brand: "Fan kulübü", cat: "acc", t: "hearts", c: "#ff3d9a", d: "#8a0f4c" },
+  { id: "i20", name: "Yıldız choker", brand: "Kapalıçarşı", cat: "acc", t: "choker", c: "#1b1722", d: "#000" },
 ];
 
 export const SEED_LOOKS = [
-  { id: "l1", name: "Pink Era", items: { tops: "i1", bottoms: "i7", shoes: "i14", bags: "i16", acc: "i18" } },
-  { id: "l2", name: "Airport Fashion", items: { tops: "i4", bottoms: "i8", outer: "i11", shoes: "i15", acc: "i19" } },
-  { id: "l3", name: "Comeback Stage", items: { dresses: "i6", shoes: "i13", acc: "i20" } },
+  { id: "l1", name: "Toz Pembe Dönem", items: { tops: "i1", bottoms: "i7", outer: "i24", shoes: "i14", bags: "i16", acc: "i18" } },
+  { id: "l2", name: "Stadyum Gecesi", items: { tops: "i21", bottoms: "i22", shoes: "i25", acc: "i20" } },
+  { id: "l3", name: "Havalimanı Stili", items: { tops: "i4", bottoms: "i8", outer: "i11", shoes: "i15", acc: "i19" } },
 ];
 
 export const CONCEPTS = [
-  "Pink Era", "Comeback Stage", "Airport Fashion", "Fan Meeting", "Music Video Set",
-  "Practice Room", "Debut Day", "Encore", "Photocard Shoot", "Boğaz Sunset", "Moda Café", "Album Teaser",
+  "Toz Pembe Dönem", "Comeback Sahnesi", "Stadyum Gecesi", "Havalimanı Stili", "Fan Buluşması", "Klip Çekimi",
+  "Prova Odası", "Çıkış Günü", "Bis!", "Photocard Çekimi", "Boğaz'da Gün Batımı", "Kadıköy Kafe", "Mahalle Pazarı", "Albüm Teaser",
 ];
 
 export function itemSVG(item) {

@@ -1,6 +1,6 @@
 {
-  "name": "DOLAP — your closet",
-  "short_name": "DOLAP",
+  "name": "Clothing App",
+  "short_name": "Clothing App",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#fff0f8",

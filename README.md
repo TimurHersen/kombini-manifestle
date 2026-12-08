@@ -1,4 +1,4 @@
-# DOLAP ✦ your closet
+# Clothing App ✦
 
 A tiny closet app with the look of an idol comeback: chrome type, holographic photocards and a dark stage
 where you dress a figure in your clothes. It runs in the phone's browser and can be added to the home screen,

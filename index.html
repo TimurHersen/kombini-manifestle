@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <title>DOLAP</title>
+  <title>Clothing App</title>
   <meta name="theme-color" content="#fff0f8">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="DOLAP">
+  <meta name="apple-mobile-web-app-title" content="Clothing App">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -29,16 +29,19 @@
         <rect width="12" height="4" fill="#fff" opacity=".28"/><rect width="4" height="12" fill="#fff" opacity=".28"/>
         <rect y="8" width="12" height="1" fill="#000" opacity=".18"/><rect x="8" width="1" height="12" fill="#000" opacity=".18"/>
       </pattern>
+      <pattern id="lace" width="8" height="8" patternUnits="userSpaceOnUse">
+        <circle cx="4" cy="4" r="2.4" fill="none" stroke="#fff" stroke-width=".7" opacity=".45"/><circle cx="0" cy="0" r="1" fill="#fff" opacity=".4"/><circle cx="8" cy="8" r="1" fill="#fff" opacity=".4"/>
+      </pattern>
     </defs>
   </svg>
 
   <div id="app">
     <main id="screen"></main>
-    <nav id="tabs" aria-label="Main">
-      <button data-tab="today"><span class="ico">☾</span><span>Today</span></button>
-      <button data-tab="closet"><span class="ico">✿</span><span>Closet</span></button>
-      <button data-tab="studio" class="tab-star"><span class="ico">✦</span><span>Studio</span></button>
-      <button data-tab="looks"><span class="ico">♡</span><span>Looks</span></button>
+    <nav id="tabs" aria-label="Ana menü">
+      <button data-tab="today"><span class="ico">☾</span><span>Bugün</span></button>
+      <button data-tab="closet"><span class="ico">✿</span><span>Dolap</span></button>
+      <button data-tab="studio" class="tab-star"><span class="ico">✦</span><span>Stüdyo</span></button>
+      <button data-tab="looks"><span class="ico">♡</span><span>Kombinler</span></button>
     </nav>
     <div id="sheet-wrap" hidden><div class="sheet-bg"></div><section class="sheet"></section></div>
     <div id="toast" role="status"></div>
@@ -46,17 +49,17 @@
 
   <div id="splash">
     <div class="waves"></div>
-    <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✧</span><span class="spark s4">✦</span>
+    <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✧</span><span class="spark s4">✦</span><span class="nazar">🧿</span>
     <div class="splash-inner">
       <div class="splash-clock" id="splash-clock">--:--</div>
       <div class="splash-date" id="splash-date"></div>
       <div class="splash-hello" id="splash-hello"></div>
       <form id="name-form" hidden>
-        <label for="name-in">what should your closet call you?</label>
-        <input id="name-in" maxlength="20" autocomplete="off" placeholder="your name">
-        <button class="btn btn-hot">enter ✦</button>
+        <label for="name-in">dolabın sana nasıl seslensin?</label>
+        <input id="name-in" maxlength="20" autocomplete="off" placeholder="adın">
+        <button class="btn btn-hot">giriş ✦</button>
       </form>
-      <div class="splash-tap" id="splash-tap">tap to enter</div>
+      <div class="splash-tap" id="splash-tap">girmek için dokun</div>
     </div>
   </div>
 
