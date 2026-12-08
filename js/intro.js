@@ -1,6 +1,6 @@
-// The opening show. About ten seconds of fashion-show intro cut to its own song, "Kombin Ateşi": the last
-// bar of the song's breakdown in the dark, the chorus dropping on the first outfit, five looks and four
-// close-ups on its beats, a walk to the camera, a pose, then the Kombini Manifestle title on the next downbeat.
+// The opening show. About ten seconds of fashion-show intro cut to "K-Girl": the rising pre-chorus in the
+// dark, the chorus dropping on the first outfit, five looks and four close-ups on its beats, a walk to the
+// camera, a pose, then the Kombini Manifestle title on the chorus's final hit, which the song follows with silence.
 // It shows once per browser session; the Today screen can replay it.
 import { SEED_ITEMS } from "./items.js";
 import { dollSVG } from "./doll.js";
@@ -11,7 +11,7 @@ const LOOKS = [
   { word: "GECE", tint: "#f1c26b", label: "Şampanya gece", items: { dresses: "i27", shoes: "i14", acc: "i20" } },
   { word: "SİYAH", tint: "#ff2442", label: "Total siyah", items: { tops: "i21", bottoms: "i22", outer: "i12", shoes: "i25", acc: "i20" } },
   { word: "SAHNE", tint: "#9b6bff", label: "Sahne ışıltısı", items: { dresses: "i6", shoes: "i13", bags: "i16", acc: "i18" } },
-  { word: "İSTANBUL", tint: "#2f9bff", label: "İstanbul lüks", items: { tops: "i4", bottoms: "i23", outer: "i24", shoes: "i25", acc: "i26", bags: "i17" } },
+  { word: "NAZAR", tint: "#2f9bff", label: "Nazar değmesin", items: { tops: "i4", bottoms: "i23", outer: "i24", shoes: "i25", acc: "i26", bags: "i17" } },
 ];
 // Close-ups: a point on the figure (in its 200 x 400 drawing), how far in, and the caption.
 const SHOES = { x: 100, y: 366, s: 3.2, text: "DETAY · krom sneaker" };

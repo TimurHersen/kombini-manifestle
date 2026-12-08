@@ -1,8 +1,9 @@
-// The intro's sound: "Kombin Ateşi", an original 126 BPM Turkish-pop track made for the show
-// (tools/song/compose.js), with camera shutters and whooshes layered on the cuts, and its bass read
-// live to drive the lights. Intro beat 0 is 1.352 s into the file; the chorus drops on intro beat 4.
-export const SONG_URL = "media/kombin-atesi.mp3";
-export const BEAT = 0.476215;
+// The intro's sound: "K-Girl", a free K-pop track (see README), with camera shutters and whooshes
+// layered on the cuts, and its bass read live to drive the lights.
+// The clip starts at 1:17.457 of the song, at 125 BPM. Intro beat 0 is 1.352 s into it (the rising
+// pre-chorus), the chorus drops on intro beat 4, and it ends on a hit and a breath of silence on beat 20.
+export const SONG_URL = "media/k-girl.mp3";
+export const BEAT = 0.480021;
 export const BEAT0 = 1.352;
 const LEAD_IN = 2; // beats of the breakdown heard before the show starts
 

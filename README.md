@@ -14,10 +14,10 @@ Everything is saved on the phone (localStorage); there is no server.
 
 ## The opening show
 On the first visit of each browser session the app opens with a ~10 second fashion-show intro
-(`js/intro.js`, `css/intro.css`) cut to "Kombin Ateşi", an original 126 BPM Turkish-pop track in A Hicaz made
-for it (`media/kombin-atesi.mp3`). The breakdown plays in the dark, the chorus drops on the first outfit and the
-Kombini Manifestle title lands on the biggest hit 16 beats later. `js/sound.js` plays it in sync and drives the
-lights from its bass. It can be skipped, replayed from the title or from Today, and shows only once per session.
+(`js/intro.js`, `css/intro.css`) cut to "K-Girl" (`media/k-girl.mp3`, a 40 s clip from 1:17 of the song).
+The song runs at 125 BPM: its rising pre-chorus plays in the dark, the chorus drops on the first outfit, and its
+final hit (followed by a breath of silence) carries the Kombini Manifestle title 16 beats later. `js/sound.js`
+plays it in sync and drives the lights from its bass. It can be skipped, replayed from the title or from Today,
+and shows only once per session.
 
-The song is written in code: change `tools/song/compose.js`, then `node tools/song/render.js` (needs Playwright
-and ffmpeg) to write a new `media/kombin-atesi.mp3`. Keep the beat grid in step with `js/sound.js`.
+Music: "K-Girl", a free track from Pixabay's music library, used under the Pixabay Content License.
