@@ -14,13 +14,10 @@ Everything is saved on the phone (localStorage); there is no server.
 
 ## The opening show
 On the first visit of each browser session the app opens with a ~10 second fashion-show intro
-(`js/intro.js`, `css/intro.css`), cut to the final chorus of "Aşk Sakızı" by Grup Hepsi (`media/ask-sakizi.mp3`,
-a 40 s clip from 2:20). The song runs at 126 BPM; the drop lands on the first outfit and the Kombini Manifestle title on
-the downbeat 16 beats later. `js/sound.js` plays it in sync and drives the lights from its bass.
-It can be skipped, replayed from the title or from Today, and shows only once per session.
+(`js/intro.js`, `css/intro.css`) cut to "Kombin Ateşi", an original 126 BPM Turkish-pop track in A Hicaz made
+for it (`media/kombin-atesi.mp3`). The breakdown plays in the dark, the chorus drops on the first outfit and the
+Kombini Manifestle title lands on the biggest hit 16 beats later. `js/sound.js` plays it in sync and drives the
+lights from its bass. It can be skipped, replayed from the title or from Today, and shows only once per session.
 
-The song is a commercial recording: keep the repository private, and use a licensed copy before sharing the app publicly.
-
-## Run it
-Any static web server works, for example `python3 -m http.server`, then open http://localhost:8000.
-On an iPhone: open the link in Safari, then Share → Add to Home Screen.
+The song is written in code: change `tools/song/compose.js`, then `node tools/song/render.js` (needs Playwright
+and ffmpeg) to write a new `media/kombin-atesi.mp3`. Keep the beat grid in step with `js/sound.js`.

@@ -1,9 +1,7 @@
-// The intro's sound: a 40-second clip of "Aşk Sakızı" (from the breakdown into the final chorus),
-// with camera shutters and whooshes layered on the cuts, and its bass read live to drive the lights.
-
-// The clip starts at 2:20 of the song. The song runs at 126 BPM; intro beat 0 (the last bar of the
-// breakdown) is 1.352 s into the clip, so the final chorus drops on intro beat 4.
-export const SONG_URL = "media/ask-sakizi.mp3";
+// The intro's sound: "Kombin Ateşi", an original 126 BPM Turkish-pop track made for the show
+// (tools/song/compose.js), with camera shutters and whooshes layered on the cuts, and its bass read
+// live to drive the lights. Intro beat 0 is 1.352 s into the file; the chorus drops on intro beat 4.
+export const SONG_URL = "media/kombin-atesi.mp3";
 export const BEAT = 0.476215;
 export const BEAT0 = 1.352;
 const LEAD_IN = 2; // beats of the breakdown heard before the show starts

@@ -1,5 +1,5 @@
-// The opening show. About ten seconds of fashion-show intro cut to "Aşk Sakızı": the last bar of the
-// song's breakdown in the dark, the final chorus dropping on the first outfit, five looks and four
+// The opening show. About ten seconds of fashion-show intro cut to its own song, "Kombin Ateşi": the last
+// bar of the song's breakdown in the dark, the chorus dropping on the first outfit, five looks and four
 // close-ups on its beats, a walk to the camera, a pose, then the Kombini Manifestle title on the next downbeat.
 // It shows once per browser session; the Today screen can replay it.
 import { SEED_ITEMS } from "./items.js";
