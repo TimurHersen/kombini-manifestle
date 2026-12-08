@@ -11,7 +11,7 @@ const LOOKS = [
   { word: "GECE", tint: "#f1c26b", label: "Şampanya gece", items: { dresses: "i27", shoes: "i14", acc: "i20" } },
   { word: "SİYAH", tint: "#ff2442", label: "Total siyah", items: { tops: "i21", bottoms: "i22", outer: "i12", shoes: "i25", acc: "i20" } },
   { word: "SAHNE", tint: "#9b6bff", label: "Sahne ışıltısı", items: { dresses: "i6", shoes: "i13", bags: "i16", acc: "i18" } },
-  { word: "NAZAR", tint: "#2f9bff", label: "Nazar değmesin", items: { tops: "i4", bottoms: "i23", outer: "i24", shoes: "i25", acc: "i26", bags: "i17" } },
+  { word: "FİNAL", tint: "#2f9bff", label: "Final sahnesi", items: { tops: "i4", bottoms: "i23", outer: "i24", shoes: "i25", acc: "i26", bags: "i17" } },
 ];
 // Close-ups: a point on the figure (in its 200 x 400 drawing), how far in, and the caption.
 const SHOES = { x: 100, y: 366, s: 3.2, text: "DETAY · krom sneaker" };
