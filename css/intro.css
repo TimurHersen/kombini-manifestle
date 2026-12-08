@@ -19,6 +19,7 @@ body.intro-on { overflow: hidden; }
 }
 #intro.lit .in-bg { opacity: calc(0.75 + var(--pulse) * 0.25); }
 #intro.dark .in-bg { opacity: 0.25; }
+#intro.pre .in-bg { opacity: 0.12; }
 
 .in-words { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 0; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
 #intro.lit .in-words { opacity: 1; }
@@ -124,7 +125,7 @@ body.intro-on { overflow: hidden; }
 .in-caption span { font: 900 clamp(22px, 7vw, 40px)/0.95 var(--display); letter-spacing: -0.03em; text-transform: uppercase; text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6); }
 .in-caption.on { animation: lower 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) forwards; }
 @keyframes lower { from { opacity: 0; transform: translateX(-30px); clip-path: inset(0 100% 0 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
-#intro.dark .in-caption, #intro.title .in-caption, #intro.title .in-detail { opacity: 0 !important; animation: none; }
+#intro.pre .in-caption, #intro.dark .in-caption, #intro.title .in-caption, #intro.title .in-detail { opacity: 0 !important; animation: none; }
 
 .in-detail { position: absolute; z-index: 8; right: 16px; top: calc(9vh + env(safe-area-inset-top, 0px)); opacity: 0;
   font: 700 10px/1 ui-monospace, Menlo, monospace; letter-spacing: 0.16em; padding: 8px 11px; border: 1px solid var(--tint); background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(6px); }

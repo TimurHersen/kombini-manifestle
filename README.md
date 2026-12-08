@@ -13,11 +13,11 @@ where it opens full screen like an app and keeps working offline.
 Everything is saved on the phone (localStorage); there is no server.
 
 ## The opening show
-On the first visit of each browser session the app opens with a ~10 second fashion-show intro
-(`js/intro.js`, `css/intro.css`) cut to "K-Girl" (`media/k-girl.mp3`, a 40 s clip from 1:17 of the song).
-The song runs at 125 BPM: its rising pre-chorus plays in the dark, the chorus drops on the first outfit, and its
-final hit (followed by a breath of silence) carries the Kombini Manifestle title 16 beats later. `js/sound.js`
-plays it in sync and drives the lights from its bass. It can be skipped, replayed from the title or from Today,
-and shows only once per session.
+On the first visit of each browser session the app opens with a ~20 second fashion-show intro
+(`js/intro.js`, `css/intro.css`) cut to "K-Girl" (`media/k-girl.mp3`, a 50 s clip from 1:20.5 of the song).
+The song runs at 132 BPM: its breakdown plays in the dark under the credits, a silhouette teases the looks as it
+builds, the music cuts out for "IŞIKLAR · KAMERA · ŞOV!", the chorus drops on the first outfit, and the
+Kombini Manifestle title lands sixteen beats later. `js/sound.js` plays it in sync and drives the lights from its
+bass. It can be skipped, replayed from the title or from Today, and shows only once per session.
 
 Music: "K-Girl", a free track from Pixabay's music library, used under the Pixabay Content License.
